@@ -32,3 +32,7 @@ The full rows are in `../harvest-matrix.csv` (SR-01 to SR-15).
 | Support access to a client company | — | — | — | Designated platform owner | **New** | Time-limited support grant, approved by the client, fully logged |
 
 *15 capabilities: adopted 10, adapted 2, improved 2, new 1.*
+
+### Addition of 9 December 2026: *Business lines* row scope (SR-16)
+
+ADR-0008 adds a typed row scope, *Business lines*, to §3.2. Sources: Tracker workstream membership (what a team sees follows its workstream, Tracker 21B1); Executive Intelligence `business_unit`; SAP restrictions by organisational values such as segment. Decision **Adopt (Algonova)**. Improvement: a typed scope instead of a filter written per screen; it combines with *Own*, *Team* and *Assigned*, and rows without a business line are invisible through it. ADR-0009 adds the private-task exception to §4.5 (TK-02).

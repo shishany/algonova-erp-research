@@ -19,7 +19,7 @@ The full rows are in `../harvest-matrix.csv` (OG-01 to OG-13).
 | Virtual and parent companies | Virtual flag, parent list | Consolidation units | — | — | **Adapt** | Group through the parent company; virtual companies replaced by record sharing |
 | Branches | Main branch, time zone, map, attendance distance | Business places | — | — | **Adopt** | Branch with national address, location and attendance radius; row scope and dimension |
 | Department tree | Organisation tree with type, manager position, site, store | Org units | — | Department tree with manager (EI) | **Adapt** | Department tree with manager and default cost centre; positions stay with HR |
-| Cost centres | Organisation unit used as the cost object | Cost centres with validity periods and hierarchy | — | Cost centre linked to department (EI) | **Adopt (pattern)** | Separate from departments; dated validity; hierarchy groups; responsible person |
+| Cost centres | Organisation unit used as the cost object | Cost centres with validity periods and hierarchy | — | Cost centre linked to department (EI) | **Adopt (pattern)** | Own dated records with hierarchy groups and responsible person; **driven by departments from 9 Dec 2026** (see below) |
 | Business lines | — | Profit centre, segment | — | Workstreams (Tracker); business units (EI) | **Adopt (Algonova)** | A standard dimension for each line of business |
 | Sites and warehouses | Sites → stores; locations to bins | Plants, storage locations | — | — | **Adapt** | Site and warehouse here; storage locations and bins in phase 06 |
 | Projects as a dimension | Rich project table | WBS as account assignment | — | Projects (EI, Tracker) | **Adapt** | A light project record here; the project module extends it in phase 08 |
@@ -30,6 +30,18 @@ The full rows are in `../harvest-matrix.csv` (OG-01 to OG-13).
 | Service settings on the company row | SMTP, SMS, file sizes | — | — | — | **Leave** | Each service keeps its own configuration |
 
 *13 capabilities: adopted 4, adapted 7, improved 1, left out 1 (service settings on the company row).*
+
+### Change of 9 December 2026: departments drive cost centres (OG-14 to OG-16)
+
+The owner changed OG-05 (ADR-0008, superseding ADR-0007 organisation decision 1 in part). Cost centres stay separate dated records, but HR's department structure sets them up and finance confirms rather than re-enters.
+
+| Capability | Triosuite | SAP S/4HANA | Algonova repos | **Decision** | **What we improved** |
+| --- | --- | --- | --- | --- | --- |
+| Departments drive cost centres (OG-14) | Organisation unit is the cost object | Cost centre master data with a responsible person | EI `fin_cost_center` linked to `hr_department` | **Adopt + improve** | Automatic mode creates the cost centre with the department; renames, moves, merges and closures carry over on the same date; finance confirms category, roll-up and readiness; unconfirmed accepts costs but is flagged |
+| Mapping and splits (OG-15) | Dimension rows with allocation | Distribution rules | — | **Adapt** | Several departments to one cost centre, or one split by percentage from a date; map-to-existing mode with a worklist |
+| Person cost split (OG-16) | Employee dimension with allocation | Activity allocation | — | **Adapt** | Personal split by percentage from a date overrides the department default |
+
+Nothing is copied from the studied systems; the structure uses Algonova's own terms (`organisation.md` §3.4).
 
 ## Mapping from earlier systems (for phase 04 migration)
 
